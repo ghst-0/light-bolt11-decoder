@@ -5,10 +5,10 @@
     "light-bolt11-decoder": "../"
   },
   "devDependencies": {
-    "rolldown": "1.2.6"
+    "rolldown": "1.2.9"
   },
   "scripts": {
     "build": "rolldown example.js --file example.build.js",
-    "lint": "oxlint --ignore-path=example.build.js"
+    "lint": "oxlint example.js"
   }
 }

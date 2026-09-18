@@ -452,7 +452,9 @@ function decode(paymentRequest, network) {
 
     get expiry() {
       let exp = sections.find(s => s.name === 'expiry')
-      if (exp) return getValue('timestamp') + exp.value
+      if (exp)
+        return getValue('timestamp') + exp.value
+      return ''
     },
 
     get route_hints() {

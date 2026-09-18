@@ -1,2 +1,15 @@
-examples
-node_modules
+## Project structure
+/.idea/
+/example/
+/node_modules/
+/.gitignore
+/.npmignore
+/.oxfmtrc.json
+/.oxlintrc.json
+/dependency-graph-light-bolt11-decoder.dot
+
+## Tests
+/tests/
+
+## Local development files
+/x/

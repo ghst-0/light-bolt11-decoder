@@ -1,1 +1,6 @@
-node_modules
+## Project structure
+/.idea/
+/node_modules/
+
+## Local debugging files
+/x/

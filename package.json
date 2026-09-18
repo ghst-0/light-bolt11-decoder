@@ -1,6 +1,6 @@
 {
   "name": "light-bolt11-decoder",
-  "version": "3.2.9",
+  "version": "3.2.10",
   "type": "module",
   "description": "decode lightning invoices without overhead (doesn't check signatures).",
   "main": "bolt11.js",
@@ -20,7 +20,7 @@
   "author": "fiatjaf",
   "license": "MIT",
   "scripts": {
-    "test": "node --test --experimental-test-coverage tests/basic.test.js",
+    "test": "node --test --experimental-test-coverage",
     "lint": "oxlint --ignore-path=example.build.js"
   },
   "dependencies": {
