@@ -1,6 +1,6 @@
 {
   "name": "light-bolt11-decoder",
-  "version": "3.2.10",
+  "version": "3.2.11",
   "type": "module",
   "description": "decode lightning invoices without overhead (doesn't check signatures).",
   "main": "bolt11.js",
@@ -24,6 +24,6 @@
     "lint": "oxlint --ignore-path=example.build.js"
   },
   "dependencies": {
-    "@scure/base": "2.4.0"
+    "@scure/base": "2.5.1"
   }
 }

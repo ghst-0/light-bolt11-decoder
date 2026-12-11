@@ -1,4 +1,4 @@
-//#region ../node_modules/.pnpm/@scure+base@2.4.0/node_modules/@scure/base/index.js
+// ../node_modules/.pnpm/@scure+base@2.5.1/node_modules/@scure/base/index.js
 /*! scure-base - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 const freeze = (fn) => Object.freeze(fn());
 function isBytes(a) {
@@ -36,6 +36,9 @@ function chain(...args) {
 		encode: args.map((x) => x.encode).reduceRight(wrap, id),
 		decode: args.map((x) => x.decode).reduce(wrap, id)
 	};
+}
+function bytesChain(...args) {
+	return chain(...args);
 }
 function normalize(fn) {
 	afn(fn);
@@ -200,7 +203,7 @@ const POLYMOD_GENERATORS = [
 	996825010,
 	642813549,
 	513874426,
-	1027748829,
+	0x3d4233dd,
 	705979059
 ];
 function bech32Polymod(pre) {
@@ -296,7 +299,6 @@ function genBech32(encoding) {
 			words
 		};
 	}
-	const decodeUnsafe = unsafeWrapper(decode);
 	function decodeToBytes(str, limit = 90) {
 		const { prefix, words } = decode(str, limit);
 		return {
@@ -313,7 +315,7 @@ function genBech32(encoding) {
 		decode,
 		encodeFromBytes,
 		decodeToBytes,
-		decodeUnsafe,
+		decodeUnsafe: unsafeWrapper(decode),
 		fromWords,
 		fromWordsUnsafe,
 		toWords
@@ -437,7 +439,7 @@ const utf8 = /* @__PURE__ */ freeze(() => {
 	};
 });
 /** Lowercase hex with case-insensitive decoding. Pure JS version. */
-const hexFallback = /* @__PURE__ */ freeze(() => chain(radix2(4), alphabet("0123456789abcdef", {
+const hexFallback = /* @__PURE__ */ freeze(() => bytesChain(radix2(4), alphabet("0123456789abcdef", {
 	A: "a",
 	B: "b",
 	C: "c",
@@ -470,8 +472,7 @@ const hexBuiltin = {
 * ```
 */
 const hex = /* @__PURE__ */ freeze(() => hasHexBuiltin ? hexBuiltin : hexFallback);
-//#endregion
-//#region ../bolt11.js
+// ../bolt11.js
 /**
 *
 * @typedef {{bech32: string, pubKeyHash: number, scriptHash: number, validWitnessVersions: number[]}} Network
@@ -582,7 +583,7 @@ const DIVISORS = {
 	m: BigInt(1e3),
 	u: BigInt(1e6),
 	n: BigInt(1e9),
-	p: BigInt(0xe8d4a51000)
+	p: BigInt(1e12)
 };
 const MAX_MILLISATS = BigInt("2100000000000000000");
 const MILLISATS_PER_BTC = BigInt(1e11);
@@ -772,8 +773,7 @@ function decode(paymentRequest, network) {
 	const value = prefixMatches[2];
 	let millisatoshis;
 	if (value) {
-		const divisor = prefixMatches[3];
-		millisatoshis = hrpToMillisat(value + divisor, true);
+		millisatoshis = hrpToMillisat(value + prefixMatches[3], true);
 		sections.push({
 			name: "amount",
 			letters: prefixMatches[2] + prefixMatches[3],
@@ -829,6 +829,7 @@ function decode(paymentRequest, network) {
 		get expiry() {
 			let exp = sections.find((s) => s.name === "expiry");
 			if (exp) return getValue("timestamp") + exp.value;
+			return "";
 		},
 		get route_hints() {
 			return sections.filter((s) => s.name === "route_hint").map((s) => s.value);
@@ -851,8 +852,7 @@ function decode(paymentRequest, network) {
 		return section ? section.value : void 0;
 	}
 }
-//#endregion
-//#region example.js
+// example.js
 const TAGCOLORS = {
 	lightning_network: "rgb(31, 31, 40)",
 	coin_network: "rgb(27, 51, 93)",
@@ -938,5 +938,4 @@ function setPR(pr) {
 	decodedDiv.innerHTML = "";
 	for (const section of parsed.sections) decodedDiv.append(newSpan(section));
 }
-//#endregion
 export { setPR, start };
